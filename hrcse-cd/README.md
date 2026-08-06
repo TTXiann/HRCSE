@@ -58,6 +58,9 @@ Download them from the official
 [DINOv3 repository](https://github.com/facebookresearch/dinov3) and place them there,
 or edit the checkpoint path.
 
+### Pretrained HRSCE-CD Weight
+https://pan.baidu.com/s/1pCgbB9ziAUvukvnXjAJbVQ?pwd=veee code: veee
+
 ## Training
 
 Single GPU:
