@@ -1,30 +1,4 @@
-# HRCSE-CD — Difference-Centric Network for Remote Sensing Change Detection
-
-HRCSE-CD is a **binary change detection** model for bi-temporal remote sensing image pairs.
-It uses a **frozen DINOv3 ViT backbone** (with lightweight trainable adapters), a
-high-resolution **Stem**, and a **ChangeEncoder-CUE** decoder that iteratively refines
-difference features with a low-rank dynamic depthwise-convolution (DDSC-K) encoder unit,
-a gated updater, and shared RMSNorm.
-
-This repository is a self-contained release of the exact configuration used in the paper:
-
-| Setting | Value |
-|---|---|
-| Backbone | DINOv3 ViT-Small (frozen) + trainable adapters |
-| Encoder output layers (`n_enc`) | 4 |
-| Stem | `res='1/8'` |
-| Decoder | `ViTDecoderx3` with `ChangeEncoder_CUE` |
-| DDSC-K rank | 2 |
-| Updater | `gate` |
-| Norm | `rms_share` |
-| CUE encoder unit | `ddsc` |
-| Task | 2-class (background / change), sigmoid head |
-
-> Model-structure parameters are **hardcoded**: the tunable ones live in
-> [config.py](config.py); the rest (gate updater, shared RMSNorm, DDSC-K encoder
-> unit, Stem at 1/8, binary sigmoid head) are fixed in [model/decoder.py](model/decoder.py).
-> The code contains only this configuration — alternative variants (other updaters,
-> norms, encoder units, 3-class heads) were pruned for the release.
+# HRCSE-CD
 
 ## Repository Structure
 
